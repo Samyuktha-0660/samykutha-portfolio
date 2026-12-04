@@ -6,7 +6,7 @@ import Reveal from "../components/Reveal";
 const projects = [
   {
     no: "01",
-    name: "Nirai`",
+    name: "Nirai",
     category: "Flutter | Dart",
     description: "A mobile application concept focused on delivering a simple and user-friendly digital experience.",
     problem: "Making digital interactions accessible and easy to use.",

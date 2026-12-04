@@ -78,9 +78,6 @@ export default function Home() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.6 }}
         >
-          <a href="/projects" className="primary-button">
-            Explore My Work ↗
-          </a>
 
 
 <div className="resume-actions">

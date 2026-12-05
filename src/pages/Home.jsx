@@ -14,6 +14,10 @@ export default function Home() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
         >
+          <h1>
+  Samyuktha
+  <span className="surname"> Viswanathan</span>
+</h1>
           <span className="status-dot"></span>
           AVAILABLE FOR OPPORTUNITIES
         </motion.div>

@@ -2529,3 +2529,12 @@ body.light-theme .contact-form textarea {
     line-height: 1.2;
   }
 }
+.surname {
+  font-size: 0.65em;
+}
+
+@media (max-width: 600px) {
+  .surname {
+    font-size: 0.55em;
+  }
+}

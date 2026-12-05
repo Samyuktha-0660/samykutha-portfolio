@@ -2253,7 +2253,16 @@ body.light-theme .contact-form textarea {
     min-height: 85vh;
     padding-top: 130px;
   }
+/* HOME PAGE TOP SPACING */
+.home-page {
+  padding-top: 115px !important;
+}
 
+@media (max-width: 600px) {
+  .home-page {
+    padding-top: 90px !important;
+  }
+}
   .home-content h1 {
     font-size: 46px;
     letter-spacing: -2px;

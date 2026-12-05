@@ -21,7 +21,7 @@ export default function Navbar() {
       transition={{ duration: 0.5 }}
     >
       <NavLink to="/" className="top-logo">
-        SAMYUKTHA <span>VISWANATHAN</span>
+      SAMYUKTHA <span></span>
       </NavLink>
 
       <nav className="top-nav-links">

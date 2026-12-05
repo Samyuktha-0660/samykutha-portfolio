@@ -1,6 +1,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import Reveal from "../components/Reveal";
 
 export default function Contact() {
@@ -11,6 +12,9 @@ export default function Contact() {
     message: "",
   });
 
+  const [status, setStatus] = useState("");
+  const [loading, setLoading] = useState(false);
+
   const handleChange = (e) => {
     setForm({
       ...form,
@@ -18,23 +22,37 @@ export default function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
+    setStatus("");
 
-    const emailBody = `
-Hello Samyuktha,
+    try {
+      await emailjs.send(
+        import.meta.env.VITE_EMAILJS_SERVICE_ID,
+        import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+        {
+          name: form.name,
+          email: form.email,
+          subject: form.subject,
+          message: form.message,
+        },
+        import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+      );
 
-Name: ${form.name}
-Email: ${form.email}
-
-Message:
-${form.message}
-    `;
-
-    const mailtoLink =
-      `mailto:visusamyu@gmail.com?subject=${encodeURIComponent(form.subject)}&body=${encodeURIComponent(emailBody)}`;
-
-    window.location.href = mailtoLink;
+      setStatus("Message sent successfully! ❤️");
+      setForm({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+      });
+    } catch (error) {
+      console.error(error);
+      setStatus("Message could not be sent. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -100,11 +118,14 @@ ${form.message}
             <motion.button
               type="submit"
               className="primary-button"
+              disabled={loading}
               whileHover={{ scale: 1.04 }}
               whileTap={{ scale: 0.97 }}
             >
-              Send Message ↗
+              {loading ? "Sending..." : "Send Message ↗"}
             </motion.button>
+
+            {status && <p role="status">{status}</p>}
           </form>
 
           <div className="contact-socials">
